@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Find high-intent prospects from job boards with Clay, Unipile and Slack · n8n workflow by dilshi</title>
-  <meta name="description" content="An n8n workflow that turns public job posts into outreach signals: logs them to Google Sheets, enriches with Clay, routes approvals in Slack, and sends approved LinkedIn outreach through Unipile.">
+  <title>Find and outreach to high-intent prospects with Clay, Google Sheets and Unipile · n8n workflow by dilshi</title>
+  <meta name="description" content="An n8n workflow that turns public job posts into outreach: Clay enriches each lead and writes LinkedIn and email copy, you pick the channel per lead in Slack, and Unipile sends the first touch and one follow-up from your own LinkedIn or Gmail/Outlook account.">
   <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
 
   <meta property="og:type" content="product">
-  <meta property="og:title" content="Find high-intent prospects from job boards with Clay, Unipile and Slack">
-  <meta property="og:description" content="n8n workflow: job-post signals → Google Sheets → Clay enrichment → Slack approval → LinkedIn outreach via Unipile.">
+  <meta property="og:title" content="Find and outreach to high-intent prospects with Clay, Google Sheets and Unipile">
+  <meta property="og:description" content="n8n workflow: job-post signals → Google Sheets → Clay enrichment → pick LinkedIn or email in Slack → first touch and follow-up via Unipile.">
   <meta property="og:image" content="assets/workflow.png">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -57,7 +57,7 @@
           <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=slack.com&amp;sz=64" alt="" width="16" height="16">Slack</li>
           <li><img class="tool-icon" src="assets/unipile.png" alt="" width="16" height="16">Unipile</li>
         </ul>
-        <h1>Find high-intent prospects from job boards with Clay, Unipile and Slack</h1>
+        <h1>Find and outreach to high-intent prospects with Clay, Google Sheets and Unipile</h1>
         <div class="hero-cta">
           <a class="btn btn-accent" href="https://buy.polar.sh/polar_cl_QhOVK8Wq2E21OYpGkbqb8I9vimWErRB5vtcAl0LqAuA">Buy for $20</a>
           <p class="cta-note">Importable n8n workflow (.json)<br>Secure checkout via Polar</p>
@@ -68,7 +68,7 @@
         <div class="canvas-viewport" id="canvasViewport" tabindex="0"
              aria-label="Workflow preview. Use plus and minus to zoom, arrow keys to pan.">
           <img id="canvasImg" src="assets/workflow.png" width="460" height="406"
-               alt="The full n8n workflow: schedule and webhook triggers feeding job-board fetching, signal logging, Clay enrichment, QA checks, Slack approvals, Unipile sending, and reply handling branches."
+               alt="The full n8n workflow: schedule and webhook triggers feeding job-board fetching, signal logging, Clay enrichment, per-channel QA checks, the Slack channel review, LinkedIn and email sending through Unipile, follow-ups, and reply handling."
                draggable="false">
         </div>
         <div class="canvas-tools" role="toolbar" aria-label="Preview controls">
@@ -95,39 +95,40 @@
       <article class="content">
         <section id="overview">
           <h2>Quick overview</h2>
-          <p>This workflow finds job-post intent signals from public Greenhouse, Lever, and Ashby boards (or an optional paid signals API), logs them to Google Sheets, optionally sends them to Clay for enrichment and copywriting, routes human approval in Slack, and then sends approved LinkedIn outreach through Unipile with acceptance and reply tracking.</p>
+          <p>This workflow finds job-post intent signals on public Greenhouse, Lever and Ashby boards (or an optional paid signals API), logs them to Google Sheets, and sends them to Clay to enrich the company, find the person, score fit and write copy for both LinkedIn and email. In Slack you choose, lead by lead, whether to reach out on LinkedIn, by email, or not at all. Unipile then sends the first touch from your own LinkedIn account or Gmail/Outlook mailbox, sends one follow-up when it is due, and stops as soon as someone replies.</p>
         </section>
 
         <section id="how-it-works">
           <h2>How it works</h2>
           <ol class="steps">
-            <li>Runs on a weekday schedule during business hours, or starts from inbound webhooks from Clay, Slack interactive approvals, or Unipile events.</li>
-            <li>On scheduled runs, reads target accounts from Google Sheets, builds each company’s public ATS job-board API URL, and fetches current job listings.</li>
-            <li>Normalizes job data, filters to recent roles that mention your configured signal keywords, deduplicates previously seen jobs, and appends new signals to a Google Sheets “Signal Log”.</li>
-            <li>Optionally posts each new signal to a Clay webhook so Clay can enrich the account and contact, score fit, and draft a LinkedIn connection note and DMs grounded in the matched job-post sentence.</li>
-            <li>When Clay sends enriched rows back, the workflow checks required fields, fit score, banned phrases, and length limits, and verifies the claimed signal sentence matches the job-post excerpt before adding passing leads to a Google Sheets “Outreach Queue”.</li>
-            <li>For leads that pass QA, it posts a Slack approval card with Approve and Reject buttons, then updates the matching Google Sheets row with the decision.</li>
-            <li>Each run picks the top approved leads within your daily send cap, sends their LinkedIn connection requests through Unipile, marks them as sent in Google Sheets, and posts a send summary to Slack.</li>
-            <li>When Unipile reports an accepted invite or a new message, the workflow updates the lead’s status, classifies the reply with keyword rules, records the outcome in Google Sheets, and alerts the owner in Slack when a reply needs a human.</li>
+            <li>Runs on a weekday schedule during business hours, plus three webhooks for Clay results, Slack button clicks and Unipile events. All four entry points share one Config node.</li>
+            <li>Reads your target companies from Google Sheets, pulls their open roles from public ATS job boards, keeps only recent posts that mention your signal keywords, and saves the sentence that matched as evidence.</li>
+            <li>Deduplicates and logs new signals to a “Signal Log” sheet, then sends each one to Clay, which enriches the company, scores fit, finds the person, and writes a LinkedIn invite note and DM plus an email and a follow-up email.</li>
+            <li>Runs nine QA checks per channel (required fields, fit score, banned phrases, length limits, leftover placeholders), including one that rejects any message whose claimed signal is not in the job post. Failures go to a Slack fixes channel.</li>
+            <li>Posts a Slack review card that leads with the person’s LinkedIn profile link, the job-post evidence and the drafted copy. You open the profile, judge whether they are active on LinkedIn, then click <strong>Send on LinkedIn</strong>, <strong>Send by email</strong> or <strong>Reject</strong>. Buttons appear only for channels that passed QA.</li>
+            <li>Each run takes the highest-fit approved leads within each channel’s own daily cap and sends the first touch through Unipile: a connection request with a note on LinkedIn, or an email from your connected Gmail or Outlook mailbox. A send summary goes to Slack.</li>
+            <li>After <code>followup_delay_days</code>, sends one follow-up on the same channel: a LinkedIn DM or a follow-up email. Anyone who has already replied is skipped automatically.</li>
+            <li>When Unipile reports an accepted invite or a reply, the workflow matches it to the lead’s row, marks replies (which stops follow-ups), sorts the reply into interested, referral, not a fit, unsubscribe or out of office, and alerts you in Slack only when a person should answer.</li>
           </ol>
         </section>
 
         <section id="setup">
           <h2>Setup</h2>
           <ol class="steps">
-            <li>Create a Google Sheets spreadsheet with the tabs “Target Accounts”, “Signal Log”, and “Outreach Queue”, connect Google Sheets credentials, and set the spreadsheet ID in the Config values.</li>
-            <li>Connect Slack credentials, set your approval, fixes, and alerts channel names and owner handle in Config, and point your Slack app’s interactivity request URL to the workflow’s Slack webhook path.</li>
-            <li>If you use Clay, add an HTTP/Webhook column in Clay that POSTs enriched rows to the workflow’s Clay inbound webhook URL, and set <code>send_to_clay</code> and <code>clay_webhook_url</code> in Config.</li>
-            <li>Add your Unipile API key, DSN, and connected LinkedIn account ID in Config, and register Unipile webhooks for new relations and new messages that POST to the workflow’s Unipile events webhook URL.</li>
-            <li>(Optional) Turn on the paid signals branch by setting <code>use_paid_api</code>, <code>paid_api_url</code>, and <code>paid_api_key</code> in Config, and adjust the field mapping to match your provider’s response.</li>
-            <li>Review the Config thresholds (<code>signal_keywords</code>, <code>max_job_age_days</code>, <code>min_fit_score</code>, <code>banned_phrases</code>, <code>daily_send_cap</code>, <code>max_per_run</code>) before activating the schedule.</li>
+            <li>Copy the sheet template (tabs “Target Accounts”, “Signal Log” and “Outreach Queue”), fill in Target Accounts, connect Google Sheets, and set <code>spreadsheet_id</code> and <code>signal_keywords</code> in Config.</li>
+            <li>Connect Slack, set <code>slack_review_channel</code>, <code>slack_fixes_channel</code>, <code>slack_alert_channel</code> and <code>slack_owner_handle</code>, and point your Slack app’s interactivity request URL at the workflow’s Slack webhook.</li>
+            <li>In Clay, add an HTTP column that POSTs each enriched row (with the LinkedIn and email copy) back to the workflow’s Clay webhook, then set <code>clay_webhook_url</code> and switch <code>send_to_clay</code> on.</li>
+            <li>In Unipile, connect your LinkedIn account and your mailbox (Gmail or Outlook). Add <code>unipile_dsn</code>, <code>unipile_api_key</code>, <code>unipile_linkedin_account_id</code> and <code>unipile_email_account_id</code> to Config, and point Unipile’s webhooks at the workflow’s Unipile events URL.</li>
+            <li>Set <code>linkedin_daily_cap</code> and <code>email_daily_cap</code> separately (LinkedIn is the fragile one, so start it at 10 on a new account), then review <code>followup_delay_days</code>, <code>min_fit_score</code>, <code>banned_phrases</code> and <code>max_per_run</code>.</li>
+            <li>(Optional) Turn on the paid signals branch with <code>use_paid_api</code>, <code>paid_api_url</code> and <code>paid_api_key</code>, and adjust the field mapping to your provider’s response.</li>
+            <li><code>sending_enabled</code> ships off. Check the Unipile endpoint paths against their current API docs, send one test to yourself, then switch it on.</li>
           </ol>
         </section>
 
         <section class="buy-band" aria-labelledby="buy-title">
           <div>
             <h2 id="buy-title">Get the workflow</h2>
-            <p>Import it into n8n, fill in the Config node, and start catching hiring signals.</p>
+            <p>Import it into n8n, fill in the Config node, and reach every hiring signal on the channel that fits: LinkedIn or email.</p>
           </div>
           <a class="btn btn-accent" href="https://buy.polar.sh/polar_cl_QhOVK8Wq2E21OYpGkbqb8I9vimWErRB5vtcAl0LqAuA">Buy for $20</a>
         </section>
