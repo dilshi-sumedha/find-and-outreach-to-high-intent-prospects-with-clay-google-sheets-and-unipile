@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find high-intent prospects from job boards with Clay, Unipile and Slack · n8n workflow by dilshi</title>
+  <meta name="description" content="An n8n workflow that turns public job posts into outreach signals: logs them to Google Sheets, enriches with Clay, routes approvals in Slack, and sends approved LinkedIn outreach through Unipile.">
+  <meta name="theme-color" content="#FAFAF9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Find high-intent prospects from job boards with Clay, Unipile and Slack">
+  <meta property="og:description" content="n8n workflow: job-post signals → Google Sheets → Clay enrichment → Slack approval → LinkedIn outreach via Unipile.">
+  <meta property="og:image" content="assets/workflow.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161616'/%3E%3Ccircle cx='22' cy='10' r='4' fill='%23D7F27A'/%3E%3Cpath d='M7 23h6l3-6 3 6h6' stroke='%23FAFAF9' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="dilshi, back to top">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor"/>
+          <circle cx="22" cy="10" r="4" class="brand-dot"/>
+          <path d="M7 23h6l3-6 3 6h6" class="brand-wave"/>
+        </svg>
+        <span>dilshi</span><span class="brand-sub">/ templates</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#more">More templates</a></li>
+      </ul>
+      <!-- CHECKOUT: Polar link used in 3 places in this file -->
+      <a class="btn btn-accent btn-sm" href="https://buy.polar.sh/polar_cl_QhOVK8Wq2E21OYpGkbqb8I9vimWErRB5vtcAl0LqAuA">Buy for $20</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">n8n workflow template</p>
+        <ul class="tool-chips" aria-label="Tools used">
+          <li><img class="tool-icon" src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png" alt="" width="16" height="16">Google Sheets</li>
+          <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=clay.com&amp;sz=64" alt="" width="16" height="16">Clay</li>
+          <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=slack.com&amp;sz=64" alt="" width="16" height="16">Slack</li>
+          <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=unipile.com&amp;sz=64" alt="" width="16" height="16">Unipile</li>
+        </ul>
+        <h1>Find high-intent prospects from job boards with Clay, Unipile and Slack</h1>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="https://buy.polar.sh/polar_cl_QhOVK8Wq2E21OYpGkbqb8I9vimWErRB5vtcAl0LqAuA">Buy for $20</a>
+          <p class="cta-note">Importable n8n workflow (.json)<br>Secure checkout via Polar</p>
+        </div>
+      </div>
+
+      <figure class="canvas" id="canvas">
+        <div class="canvas-viewport" id="canvasViewport" tabindex="0"
+             aria-label="Workflow preview. Use plus and minus to zoom, arrow keys to pan.">
+          <img id="canvasImg" src="assets/workflow.png" width="460" height="406"
+               alt="The full n8n workflow: schedule and webhook triggers feeding job-board fetching, signal logging, Clay enrichment, QA checks, Slack approvals, Unipile sending, and reply handling branches."
+               draggable="false">
+        </div>
+        <div class="canvas-tools" role="toolbar" aria-label="Preview controls">
+          <button type="button" class="tool" data-action="fullscreen" aria-label="View full screen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+          <button type="button" class="tool" data-action="in" aria-label="Zoom in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M11 8v6M8 11h6M16 16l4 4"/></svg>
+          </button>
+          <button type="button" class="tool" data-action="out" aria-label="Zoom out">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M16 16l4 4"/></svg>
+          </button>
+          <button type="button" class="tool" data-action="reset" aria-label="Fit to view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg>
+          </button>
+        </div>
+        <figcaption class="sr-only">Workflow canvas preview</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ DETAILS ============ -->
+    <div class="details container">
+
+      <article class="content">
+        <section id="overview">
+          <h2>Quick overview</h2>
+          <p>This workflow finds job-post intent signals from public Greenhouse, Lever, and Ashby boards (or an optional paid signals API), logs them to Google Sheets, optionally sends them to Clay for enrichment and copywriting, routes human approval in Slack, and then sends approved LinkedIn outreach through Unipile with acceptance and reply tracking.</p>
+        </section>
+
+        <section id="how-it-works">
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li>Runs on a weekday schedule during business hours, or starts from inbound webhooks from Clay, Slack interactive approvals, or Unipile events.</li>
+            <li>On scheduled runs, reads target accounts from Google Sheets, builds each company’s public ATS job-board API URL, and fetches current job listings.</li>
+            <li>Normalizes job data, filters to recent roles that mention your configured signal keywords, deduplicates previously seen jobs, and appends new signals to a Google Sheets “Signal Log”.</li>
+            <li>Optionally posts each new signal to a Clay webhook so Clay can enrich the account and contact, score fit, and draft a LinkedIn connection note and DMs grounded in the matched job-post sentence.</li>
+            <li>When Clay sends enriched rows back, the workflow checks required fields, fit score, banned phrases, and length limits, and verifies the claimed signal sentence matches the job-post excerpt before adding passing leads to a Google Sheets “Outreach Queue”.</li>
+            <li>For leads that pass QA, it posts a Slack approval card with Approve and Reject buttons, then updates the matching Google Sheets row with the decision.</li>
+            <li>Each run picks the top approved leads within your daily send cap, sends their LinkedIn connection requests through Unipile, marks them as sent in Google Sheets, and posts a send summary to Slack.</li>
+            <li>When Unipile reports an accepted invite or a new message, the workflow updates the lead’s status, classifies the reply with keyword rules, records the outcome in Google Sheets, and alerts the owner in Slack when a reply needs a human.</li>
+          </ol>
+        </section>
+
+        <section id="setup">
+          <h2>Setup</h2>
+          <ol class="steps">
+            <li>Create a Google Sheets spreadsheet with the tabs “Target Accounts”, “Signal Log”, and “Outreach Queue”, connect Google Sheets credentials, and set the spreadsheet ID in the Config values.</li>
+            <li>Connect Slack credentials, set your approval, fixes, and alerts channel names and owner handle in Config, and point your Slack app’s interactivity request URL to the workflow’s Slack webhook path.</li>
+            <li>If you use Clay, add an HTTP/Webhook column in Clay that POSTs enriched rows to the workflow’s Clay inbound webhook URL, and set <code>send_to_clay</code> and <code>clay_webhook_url</code> in Config.</li>
+            <li>Add your Unipile API key, DSN, and connected LinkedIn account ID in Config, and register Unipile webhooks for new relations and new messages that POST to the workflow’s Unipile events webhook URL.</li>
+            <li>(Optional) Turn on the paid signals branch by setting <code>use_paid_api</code>, <code>paid_api_url</code>, and <code>paid_api_key</code> in Config, and adjust the field mapping to match your provider’s response.</li>
+            <li>Review the Config thresholds (<code>signal_keywords</code>, <code>max_job_age_days</code>, <code>min_fit_score</code>, <code>banned_phrases</code>, <code>daily_send_cap</code>, <code>max_per_run</code>) before activating the schedule.</li>
+          </ol>
+        </section>
+
+        <section class="buy-band" aria-labelledby="buy-title">
+          <div>
+            <h2 id="buy-title">Get the workflow</h2>
+            <p>Import it into n8n, fill in the Config node, and start catching hiring signals.</p>
+          </div>
+          <a class="btn btn-accent" href="https://buy.polar.sh/polar_cl_QhOVK8Wq2E21OYpGkbqb8I9vimWErRB5vtcAl0LqAuA">Buy for $20</a>
+        </section>
+      </article>
+    </div>
+
+    <!-- ============ MORE TEMPLATES ============ -->
+    <section class="more container" id="more" aria-labelledby="more-title">
+      <h2 id="more-title">More templates by dilshi</h2>
+      <ul class="cards">
+        <li>
+          <a class="card" href="https://n8n.io/workflows/20975-triage-real-estate-inbox-leads-and-deals-with-gmail-gemini-and-google-sheets/" target="_blank" rel="noopener">
+            <ul class="tool-chips small" aria-label="Tools used">
+              <li><img class="tool-icon" src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_48dp.png" alt="" width="16" height="16">Gmail</li>
+              <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain_url=https://gemini.google.com/app&amp;sz=64" alt="" width="16" height="16">Gemini</li>
+              <li><img class="tool-icon" src="https://www.gstatic.com/images/branding/product/1x/sheets_2020q4_48dp.png" alt="" width="16" height="16">Google Sheets</li>
+            </ul>
+            <h3>Triage real estate inbox leads and deals with Gmail, Gemini, and Google Sheets</h3>
+            <span class="card-link">View on n8n.io <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://n8n.io/workflows/21743-qualify-and-triage-leads-with-google-gemini-hubspot-gmail-slack-and-sheets/" target="_blank" rel="noopener">
+            <ul class="tool-chips small" aria-label="Tools used">
+              <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain_url=https://gemini.google.com/app&amp;sz=64" alt="" width="16" height="16">Gemini</li>
+              <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=hubspot.com&amp;sz=64" alt="" width="16" height="16">HubSpot</li>
+              <li><img class="tool-icon" src="https://www.google.com/s2/favicons?domain=slack.com&amp;sz=64" alt="" width="16" height="16">Slack</li>
+              <li class="more-count">+2</li>
+            </ul>
+            <h3>Qualify and triage leads with Google Gemini, HubSpot, Gmail, Slack and Sheets</h3>
+            <span class="card-link">View on n8n.io <span aria-hidden="true">↗</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year">2026</span> dilshi</p>
+    <p class="muted">Built for n8n. Not affiliated with or endorsed by n8n GmbH.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
